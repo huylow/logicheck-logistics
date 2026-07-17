@@ -475,7 +475,7 @@ export default function Home() {
           <div className="brand-mark"><PackageCheck size={23} /></div>
           <div>
             <div className="brand-name">LogiCheck</div>
-            <div className="brand-subtitle">Document Control Lab</div>
+            <div className="brand-subtitle">Kiểm tra chứng từ XNK</div>
           </div>
         </div>
         <div className="topbar-right">
@@ -487,9 +487,9 @@ export default function Home() {
       <section className="workspace">
         <aside className="sidebar">
           <div>
-            <div className="eyebrow"><Sparkles size={14} /> BỘ HỒ SƠ ĐANG KIỂM TRA</div>
-            <h1>Kiểm tra chứng từ<br />trước khi phát hành.</h1>
-            <p className="sidebar-intro">Đọc 5 chứng từ cốt lõi, chuẩn hóa dữ liệu và đối chiếu bằng 14 quy tắc nghiệp vụ.</p>
+            <div className="eyebrow"><Sparkles size={14} /> BƯỚC 1</div>
+            <h1>Nạp bộ chứng từ.</h1>
+            <p className="sidebar-intro">Đưa 5 chứng từ vào đây trước: Contract, Invoice, Packing List, B/L và Booking. Bạn có thể dùng bộ mẫu để học thử.</p>
           </div>
 
           <div
@@ -500,8 +500,8 @@ export default function Home() {
           >
             <input ref={fileInputRef} type="file" accept=".pdf,image/*" multiple onChange={onFilesChange} hidden aria-label="Chọn chứng từ PDF hoặc ảnh" />
             <div className="drop-icon"><UploadCloud size={24} /></div>
-            <strong>Kéo thả PDF hoặc ảnh</strong>
-            <span>Contract, Invoice, Packing List, B/L, Booking</span>
+            <strong>Chọn PDF hoặc ảnh chứng từ</strong>
+            <span>App sẽ cố đọc dữ liệu, sau đó bạn kiểm tra lại từng ô.</span>
             <button className="primary-button" disabled={isProcessing} onClick={() => fileInputRef.current?.click()}>
               {isProcessing ? <LoaderCircle className="spin" size={17} /> : <FolderOpen size={17} />}
               {isProcessing ? "Đang xử lý" : "Chọn chứng từ"}
@@ -527,14 +527,20 @@ export default function Home() {
             {!files.length && <div className="empty-files">Chưa có tài liệu.</div>}
           </div>
 
+          <div className="sidebar-help">
+            <strong>Nên bắt đầu thế nào?</strong>
+            <p>Dùng mẫu có sẵn trước để hiểu logic so khớp. Khi quen rồi hãy tải chứng từ thật lên.</p>
+          </div>
+
           <button className="text-button" onClick={clearData}>Tạo bộ hồ sơ trống <ChevronRight size={15} /></button>
         </aside>
 
         <section className="content-panel">
           <div className="content-header">
             <div>
-              <div className="breadcrumb">Bộ chứng từ / Xuất khẩu trà đen / 07-2021</div>
-              <h2>Kết quả kiểm tra bộ chứng từ</h2>
+              <div className="breadcrumb">Bộ chứng từ mẫu / Xuất khẩu trà đen / 07-2021</div>
+              <h2>Trang kiểm tra lỗi chứng từ</h2>
+              <p className="page-lead">Mỗi lần kiểm tra đi theo một luồng cố định: nạp chứng từ, xem lỗi quan trọng, sửa dữ liệu, rồi xuất báo cáo.</p>
             </div>
             <div className="header-actions">
               <button className="secondary-button" onClick={exportCsv}><FileSpreadsheet size={16} /> Xuất CSV</button>
@@ -542,6 +548,25 @@ export default function Home() {
               <button className="secondary-button" onClick={() => window.print()}><Printer size={16} /> In báo cáo</button>
             </div>
           </div>
+
+          <section className="workflow-guide" aria-label="Luồng kiểm tra chứng từ">
+            <article className="workflow-step active">
+              <span>1</span>
+              <div><strong>Nạp chứng từ</strong><p>Upload hoặc dùng bộ mẫu.</p></div>
+            </article>
+            <article className="workflow-step warning">
+              <span>2</span>
+              <div><strong>Xem lỗi chính</strong><p>Ưu tiên lỗi đỏ trước.</p></div>
+            </article>
+            <article className="workflow-step">
+              <span>3</span>
+              <div><strong>Sửa dữ liệu</strong><p>Chỉnh ô OCR đọc sai.</p></div>
+            </article>
+            <article className="workflow-step">
+              <span>4</span>
+              <div><strong>Xuất báo cáo</strong><p>Lưu CSV, JSON hoặc in.</p></div>
+            </article>
+          </section>
 
           <div className="metrics">
             <MetricCard label="Chứng từ MVP" value="5" hint={`${files.filter((file) => file.status === "done" || file.status === "sample").length} đã sẵn sàng`} tone="neutral" icon={FileSearch} />
@@ -565,7 +590,7 @@ export default function Home() {
             <div className="overview-grid">
               <section className="panel findings-panel">
                 <div className="panel-heading">
-                  <div><span className="section-kicker">ƯU TIÊN XỬ LÝ</span><h3>Phát hiện quan trọng</h3></div>
+                  <div><span className="section-kicker">BƯỚC 2 · XEM TRƯỚC</span><h3>Cần sửa trước khi phát hành</h3><p>Đây là phần quan trọng nhất. Bạn chỉ cần xử lý các thẻ đỏ và vàng trước.</p></div>
                   <button className="link-button" onClick={() => setActiveTab("results")}>Xem toàn bộ <ChevronRight size={15} /></button>
                 </div>
                 <div className="finding-list">
@@ -574,7 +599,7 @@ export default function Home() {
               </section>
 
               <aside className="panel readiness-panel">
-                <div className="panel-heading"><div><span className="section-kicker">MỨC SẴN SÀNG</span><h3>Hồ sơ cần chỉnh sửa</h3></div></div>
+                <div className="panel-heading"><div><span className="section-kicker">KẾT LUẬN NHANH</span><h3>Hồ sơ chưa sẵn sàng</h3><p>Còn lỗi cần sửa và điểm cần người có nghiệp vụ xác minh.</p></div></div>
                 <div className="donut" style={{ "--score": `${Math.round((counts.pass / validationResults.length) * 100)}%` } as React.CSSProperties}>
                   <div><strong>{Math.round((counts.pass / validationResults.length) * 100)}%</strong><span>quy tắc đạt</span></div>
                 </div>
@@ -585,8 +610,9 @@ export default function Home() {
                 </div>
                 <div className="next-step">
                   <ShieldCheck size={19} />
-                  <div><strong>Bước tiếp theo</strong><p>Rà lại 3 trường lỗi, xác nhận điều kiện cước rồi chạy lại kiểm tra.</p></div>
+                  <div><strong>Bước tiếp theo</strong><p>Bấm “Dữ liệu trích xuất” để sửa các trường sai, sau đó quay lại xem kết quả.</p></div>
                 </div>
+                <button className="primary-button wide" onClick={() => setActiveTab("data")}>Sang bước sửa dữ liệu <ChevronRight size={15} /></button>
               </aside>
             </div>
           )}
