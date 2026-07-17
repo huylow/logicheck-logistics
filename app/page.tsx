@@ -6,11 +6,11 @@ type IconProps = { size?: number; className?: string };
 const makeIcon = (glyph: string) => function TextIcon({ size = 16, className = "" }: IconProps) {
   return <span className={`glyph-icon ${className}`} style={{ fontSize: size }} aria-hidden="true">{glyph}</span>;
 };
+type IconComponent = ReturnType<typeof makeIcon>;
 const AlertTriangle = makeIcon("!");
 const CheckCircle2 = makeIcon("✓");
 const ChevronRight = makeIcon("›");
 const CircleHelp = makeIcon("?");
-const Download = makeIcon("↓");
 const FileCheck2 = makeIcon("✓");
 const FileJson = makeIcon("{}");
 const FileSearch = makeIcon("⌕");
@@ -656,7 +656,7 @@ export default function Home() {
   );
 }
 
-function MetricCard({ label, value, hint, tone, icon: Icon }: { label: string; value: string; hint: string; tone: "neutral" | Status; icon: typeof Download }) {
+function MetricCard({ label, value, hint, tone, icon: Icon }: { label: string; value: string; hint: string; tone: "neutral" | Status; icon: IconComponent }) {
   return <article className={`metric-card ${tone}`}><div className="metric-icon"><Icon size={19} /></div><div><span>{label}</span><div className="metric-value">{value}</div><small>{hint}</small></div></article>;
 }
 
