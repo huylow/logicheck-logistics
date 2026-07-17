@@ -1,29 +1,32 @@
 "use client";
 
-import {
-  AlertTriangle,
-  CheckCircle2,
-  ChevronRight,
-  CircleHelp,
-  Download,
-  FileCheck2,
-  FileJson,
-  FileSearch,
-  FileSpreadsheet,
-  FolderOpen,
-  Info,
-  LoaderCircle,
-  LockKeyhole,
-  PackageCheck,
-  Printer,
-  RotateCcw,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  UploadCloud,
-  XCircle,
-} from "lucide-react";
 import { ChangeEvent, DragEvent, useMemo, useRef, useState } from "react";
+
+type IconProps = { size?: number; className?: string };
+const makeIcon = (glyph: string) => function TextIcon({ size = 16, className = "" }: IconProps) {
+  return <span className={`glyph-icon ${className}`} style={{ fontSize: size }} aria-hidden="true">{glyph}</span>;
+};
+const AlertTriangle = makeIcon("!");
+const CheckCircle2 = makeIcon("✓");
+const ChevronRight = makeIcon("›");
+const CircleHelp = makeIcon("?");
+const Download = makeIcon("↓");
+const FileCheck2 = makeIcon("✓");
+const FileJson = makeIcon("{}");
+const FileSearch = makeIcon("⌕");
+const FileSpreadsheet = makeIcon("▦");
+const FolderOpen = makeIcon("▱");
+const Info = makeIcon("i");
+const LoaderCircle = makeIcon("◌");
+const LockKeyhole = makeIcon("●");
+const PackageCheck = makeIcon("▣");
+const Printer = makeIcon("▤");
+const RotateCcw = makeIcon("↺");
+const Search = makeIcon("⌕");
+const ShieldCheck = makeIcon("✓");
+const Sparkles = makeIcon("✦");
+const UploadCloud = makeIcon("↑");
+const XCircle = makeIcon("×");
 
 type DocKey = "contract" | "invoice" | "packing" | "bl" | "booking";
 type Status = "error" | "review" | "pass";
